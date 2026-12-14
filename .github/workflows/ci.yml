@@ -56,7 +56,7 @@ jobs:
         run: task ci-frozen
       - name: Save distributions
         if: matrix.python == '3.14'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/*
