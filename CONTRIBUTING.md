@@ -29,11 +29,13 @@ Run `task --list` to see all commands. On Fedora the executable may be named `go
 | `task init` | Sync dependencies and install Git hooks |
 | `task fmt` | Format Python and apply safe fixes |
 | `task ci-frozen` | Verify the lockfile, lint, check types, test, run the example and build |
-| `task check` | Also audit packages and check unused dependencies |
+| `task security` | Scan Git history with Gitleaks, check dependencies with Deptry and audit the synced environment with pip-audit |
+| `task check` | Run the local checks and security checks together |
 
 ## Releases
 
 CI runs on pushes and pull requests targeting main or develop and on version tags.
+The workflow also runs every Monday at 05:17 UTC. Releases require both Python jobs and the security checks to pass. Dependabot checks uv and GitHub Actions weekly.
 Update the project version and lockfile, then commit the changes. After CI passes
 on main, tag the checked commit and push that tag.
 

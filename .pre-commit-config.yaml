@@ -1,4 +1,3 @@
-exclude: ^(tests|docs|\.claude|\.codex)/
 fail_fast: true
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -15,6 +14,13 @@ repos:
     rev: v8.30.0
     hooks:
       - id: gitleaks
+        stages: [pre-commit]
+      - id: gitleaks
+        alias: scan-history
+        name: Scan Git history for secrets
+        entry: gitleaks git --redact --log-opts=--all .
+        stages: [manual]
+        always_run: true
 
   - repo: https://github.com/astral-sh/uv-pre-commit
     rev: 0.11.11

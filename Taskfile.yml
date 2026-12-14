@@ -80,7 +80,15 @@ tasks:
   audit:
     desc: Security audit
     cmds:
-      - uv run --locked pip-audit
+      - uv run --locked pip-audit --local --skip-editable --progress-spinner off
+
+  security:
+    desc: Scan Git history and audit locked runtime and development dependencies
+    cmds:
+      - task: sync-frozen
+      - uv run --locked pre-commit run scan-history --hook-stage manual --all-files
+      - task: unused-libs
+      - task: audit
 
   unused-libs:
     desc: Detect unused dependencies
@@ -95,8 +103,7 @@ tasks:
       - task: test-cov
       - task: example
       - task: build
-      - task: audit
-      - task: unused-libs
+      - task: security
 
   ci:
     desc: Run CI checks locally
