@@ -1,32 +1,163 @@
 version: '3'
 
 tasks:
+  # ======== Environment ========
   sync:
+    desc: Sync dependencies (dev group) using uv
     cmds:
-      - uv sync --locked
-  lint:
+      - uv sync --all-groups
+
+  sync-frozen:
+    desc: Sync dependencies using locked versions
     cmds:
-      - uv run --locked ruff format --check .
-      - uv run --locked ruff check .
-      - uv run --locked mypy
-  test:
-    cmds:
-      - uv run --locked pytest
-  test-cov:
-    cmds:
-      - uv run --locked pytest --cov=src/flint/engine/trainer --cov-report=term-missing
-  example:
-    env:
-      MPLBACKEND: Agg
-    cmds:
-      - uv run --locked python examples/regression.py
-  build:
-    cmds:
-      - uv build
-  ci-frozen:
+      - uv sync --locked --all-groups
+
+  init:
+    desc: Full project setup
     cmds:
       - task: sync
+      - task: precommit
+
+  # ======== Pre-commit ========
+  precommit:
+    desc: Install git hooks
+    cmds:
+      - uv run --locked pre-commit install --install-hooks --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+
+  precommit-run:
+    desc: Run pre-commit on all files
+    cmds:
+      - uv run --locked pre-commit run --all-files
+
+  # ======== Commitizen ========
+  cz-commit:
+    desc: Commit using Conventional Commits
+    cmds:
+      - uv run --locked cz commit
+
+  cz-check:
+    desc: Check commit messages
+    cmds:
+      - uv run --locked cz check --rev-range HEAD~1..HEAD
+
+  # ======== Formatting ========
+  fmt:
+    desc: Auto-fix lint issues and format code
+    cmds:
+      - uv run --locked ruff format .
+      - uv run --locked ruff check . --fix
+
+  fmt-unsafe:
+    desc: Auto-fix lint issues using unsafe fixes and format code
+    cmds:
+      - uv run --locked ruff format .
+      - uv run --locked ruff check . --fix --unsafe-fixes
+
+  fmt-check:
+    desc: Check code formatting
+    cmds:
+      - uv run --locked ruff format --check .
+
+  # ======== Static analysis ========
+  ruff:
+    desc: Run Ruff lint
+    cmds:
+      - uv run --locked ruff check .
+
+  typecheck:
+    desc: Run MyPy
+    cmds:
+      - uv run --locked mypy
+
+  lint:
+    desc: Run Ruff and MyPy
+    cmds:
+      - task: ruff
+      - task: fmt-check
+      - task: typecheck
+
+  # ======== Dependency hygiene ========
+  audit:
+    desc: Security audit
+    cmds:
+      - uv run --locked pip-audit
+
+  unused-libs:
+    desc: Detect unused dependencies
+    cmds:
+      - uv run --locked deptry .
+
+  # ======== Full quality gate ========
+  check:
+    desc: Run full quality checks
+    cmds:
       - task: lint
       - task: test-cov
       - task: example
       - task: build
+      - task: audit
+      - task: unused-libs
+
+  ci:
+    desc: Run CI checks locally
+    cmds:
+      - task: lint
+      - task: test-cov
+      - task: example
+      - task: build
+
+  ci-frozen:
+    desc: Run CI checks with locked dependencies
+    cmds:
+      - task: sync-frozen
+      - task: lint
+      - task: test-cov
+      - task: example
+      - task: build
+
+  # ======== Tests ========
+  test:
+    desc: Run tests
+    cmds:
+      - uv run --locked pytest
+
+  test-cov:
+    desc: Run tests with coverage
+    cmds:
+      - uv run --locked pytest --cov --cov-report=term-missing --cov-report=xml
+
+  # ======== Run app ========
+  run:
+    desc: Train a CPU regression model
+    cmds:
+      - task: example
+
+  # ======== Build ========
+  build:
+    desc: Build package (wheel + sdist)
+    cmds:
+      - uv build
+
+  # ======== Docker ========
+  docker-build:
+    desc: Build Docker image
+    cmds:
+      - docker build -t flint-example .
+
+  docker-run:
+    desc: Run Docker container
+    cmds:
+      - docker run --rm flint-example
+
+  docker:
+    desc: Build and run Docker
+    cmds:
+      - task: docker-build
+      - task:  docker-run
+
+  example:
+    desc: Save training and validation curves to loss.png
+    env:
+      MPLBACKEND: Agg
+    cmds:
+      - uv run --locked python examples/regression.py

@@ -1,0 +1,11 @@
+*
+!LICENSE.md
+!README.md
+!pyproject.toml
+!uv.lock
+!src/
+!src/**
+!examples/
+!examples/regression.py
+**/__pycache__/
+**/*.pyc
