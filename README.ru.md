@@ -9,7 +9,7 @@
 
 ## 📦 Установка через uv
 
-В проекте с Python 3.13 или новее установите текущую версию из ветки main.
+В проекте с Python 3.13 или 3.14 установите текущую версию из ветки main.
 
 ```sh
 uv add git+https://github.com/NKTKLN/flint.git@main

@@ -6,7 +6,7 @@ Run the Python blocks in order in one session. You’ll train a CPU classifier o
 
 ## 📦 Install
 
-From the FLINT checkout with Python 3.13 and uv, install the locked dependencies.
+From the FLINT checkout with uv and Python 3.14 (default) or 3.13, install the locked dependencies.
 
 ```sh
 uv sync --locked

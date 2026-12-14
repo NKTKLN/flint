@@ -1,6 +1,6 @@
 # 🪨 FLINT
 
-[![Python](https://img.shields.io/badge/Python-3.13+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.13%20%7C%203.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11+-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Ruff](https://img.shields.io/badge/linting-ruff-D7FF64?logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
 [![Tested with pytest](https://img.shields.io/badge/testing-pytest-0A9EDC?logo=pytest&logoColor=white)](https://docs.pytest.org/)
@@ -16,7 +16,7 @@ An epoch can contain very different amounts of work across experiments. Use `Epo
 
 ## 📦 Install with uv
 
-In a project using Python 3.13 or newer, install the development version from GitHub.
+In a project using Python 3.13 or 3.14, install the development version from GitHub.
 
 ```sh
 uv add git+https://github.com/NKTKLN/flint.git@main
@@ -52,7 +52,7 @@ history = trainer.state_store.history
 plot_training_history(history["train_loss"], history["val_loss"])
 ```
 
-The distribution is called `flint-torch` and the import is `flint`. Install from this checkout into a separate virtual environment with Python 3.13 or newer.
+The distribution is called `flint-torch` and the import is `flint`. Install from this checkout into a separate virtual environment with Python 3.13 or 3.14.
 
 ```sh
 python -m pip install .

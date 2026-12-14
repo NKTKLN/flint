@@ -1,6 +1,6 @@
 # Contributing to FLINT
 
-Use Python 3.13 and uv. Install the locked environment from the repository root.
+Development defaults to Python 3.14. CI runs on both 3.13 and 3.14. Keep new code compatible with Python 3.13. Install the locked environment from the repository root.
 
 ```sh
 uv sync --locked
