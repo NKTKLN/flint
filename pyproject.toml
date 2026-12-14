@@ -150,9 +150,13 @@ fail_under = 90
 [tool.deptry]
 known_first_party = ["flint"]
 
+# Requests loads PySocks dynamically for Telegram SOCKS proxies.
+[tool.deptry.per_rule_ignores]
+DEP002 = ["pysocks"]
+
 [tool.commitizen]
 name = "cz_conventional_commits"
-tag_format = "$version"
+tag_format = "v$version"
 version_scheme = "pep440"
 version_provider = "pep621"
 update_changelog_on_bump = true

@@ -20,9 +20,31 @@ task ci-frozen
 
 The workflow checks formatting, lint, types and trainer coverage, runs a CPU example and builds a wheel and source archive. Coverage uses a directory path to avoid importing PyTorch during coverage discovery.
 
+## Task commands
+
+Run `task --list` to see all commands. On Fedora the executable may be named `go-task`.
+
+| Command | Purpose |
+| --- | --- |
+| `task init` | Sync dependencies and install Git hooks |
+| `task fmt` | Format Python and apply safe fixes |
+| `task ci-frozen` | Verify the lockfile, lint, check types, test, run the example and build |
+| `task check` | Also audit packages and check unused dependencies |
+| `task docker` | Build and run the regression example in a disposable container |
+
 ## Releases
 
-Keep the version in pyproject.toml aligned with the GitHub release tag. Publishing a release such as `0.1.0` runs the checks again and attaches the two distributions to that release. PyPI publishing is disabled.
+CI runs on pushes and pull requests targeting main or develop and on version tags.
+Update the project version and lockfile, then commit the changes. After CI passes
+on main, tag the checked commit and push that tag.
+
+```sh
+version=$(uv version --short)
+git tag -a "v$version" -m "FLINT v$version" && git push origin "v$version"
+```
+
+A matching vMAJOR.MINOR.PATCH tag publishes a GitHub release with the wheel,
+source archive and SHA256SUMS after CI succeeds. No PyPI credentials are required.
 
 ## History
 
