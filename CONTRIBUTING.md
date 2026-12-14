@@ -30,7 +30,6 @@ Run `task --list` to see all commands. On Fedora the executable may be named `go
 | `task fmt` | Format Python and apply safe fixes |
 | `task ci-frozen` | Verify the lockfile, lint, check types, test, run the example and build |
 | `task check` | Also audit packages and check unused dependencies |
-| `task docker` | Build and run the regression example in a disposable container |
 
 ## Releases
 

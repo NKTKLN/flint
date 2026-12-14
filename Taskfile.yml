@@ -138,23 +138,6 @@ tasks:
     cmds:
       - uv build
 
-  # ======== Docker ========
-  docker-build:
-    desc: Build Docker image
-    cmds:
-      - docker build -t flint-example .
-
-  docker-run:
-    desc: Run Docker container
-    cmds:
-      - docker run --rm flint-example
-
-  docker:
-    desc: Build and run Docker
-    cmds:
-      - task: docker-build
-      - task:  docker-run
-
   example:
     desc: Save training and validation curves to loss.png
     env:
