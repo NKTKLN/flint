@@ -12,6 +12,8 @@
 
 An epoch can contain very different amounts of work across experiments. Use `EpochSchedule`, `StepSchedule` or `TokenSchedule` to decide when FLINT evaluates the model and records metrics.
 
+[Usage guide · Training, evaluation and checkpoints](docs/usage.md)
+
 ## 🚀 Run a CPU experiment
 
 Install [uv](https://docs.astral.sh/uv/) and run these commands from the repository root.
