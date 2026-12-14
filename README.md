@@ -14,6 +14,14 @@ An epoch can contain very different amounts of work across experiments. Use `Epo
 
 [Usage guide · Training, evaluation and checkpoints](docs/usage.md)
 
+## 📦 Install with uv
+
+In a project using Python 3.13 or newer, install the tagged release from GitHub.
+
+```sh
+uv add git+https://github.com/NKTKLN/flint.git@v0.1.0
+```
+
 ## 🚀 Run a CPU experiment
 
 Install [uv](https://docs.astral.sh/uv/) and run these commands from the repository root.
@@ -27,8 +35,6 @@ The [regression example](examples/regression.py) creates synthetic data locally,
 ```sh
 uv run --locked python examples/regression.py
 ```
-
-![Training and validation loss on synthetic regression data](docs/loss.png)
 
 ## 📈 Use your own data
 

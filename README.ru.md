@@ -7,6 +7,14 @@
 
 [Руководство по обучению, оценке и контрольным точкам](docs/usage.ru.md)
 
+## 📦 Установка через uv
+
+В проекте с Python 3.13 или новее установите версию по тегу из GitHub.
+
+```sh
+uv add git+https://github.com/NKTKLN/flint.git@v0.1.0
+```
+
 ## 🚀 Первый запуск
 
 Из корня репозитория установите зависимости через [uv](https://docs.astral.sh/uv/).
@@ -20,8 +28,6 @@ uv sync --locked
 ```sh
 uv run --locked python examples/regression.py
 ```
-
-![Потери на обучающей и проверочной выборках](docs/loss.png)
 
 ## 📈 Работа с результатами
 
