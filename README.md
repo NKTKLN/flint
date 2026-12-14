@@ -16,10 +16,10 @@ An epoch can contain very different amounts of work across experiments. Use `Epo
 
 ## 📦 Install with uv
 
-In a project using Python 3.13 or newer, install the tagged release from GitHub.
+In a project using Python 3.13 or newer, install the development version from GitHub.
 
 ```sh
-uv add git+https://github.com/NKTKLN/flint.git@v0.1.0
+uv add git+https://github.com/NKTKLN/flint.git@main
 ```
 
 ## 🚀 Run a CPU experiment
