@@ -7,7 +7,7 @@ import torch
 from helpers import make_report
 from torch import nn
 
-from dl_roadmap.engine.trainer import (
+from flint.engine.trainer import (
     CombinedEarlyStopping,
     EarlyStopping,
     GapThresholdEarlyStopping,

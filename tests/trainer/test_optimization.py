@@ -7,7 +7,7 @@ import torch
 from torch import nn
 from torch.optim.lr_scheduler import StepLR
 
-from dl_roadmap.engine.trainer import (
+from flint.engine.trainer import (
     NoOptimization,
     OptimizationConfig,
     OptimizationEngine,

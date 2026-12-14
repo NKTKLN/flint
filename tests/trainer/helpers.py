@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from dl_roadmap.engine.trainer import (
+from flint.engine.trainer import (
     IntervalReport,
     LRSchedule,
     OptimizationConfig,
@@ -16,8 +16,8 @@ from dl_roadmap.engine.trainer import (
     Trainer,
     TrainerStateStore,
 )
-from dl_roadmap.engine.trainer.context import Unit
-from dl_roadmap.engine.trainer.progress import NullProgress, ProgressReporter
+from flint.engine.trainer.context import Unit
+from flint.engine.trainer.progress import NullProgress, ProgressReporter
 
 WEIGHTS = torch.tensor([[1.0], [2.0], [3.0]])
 

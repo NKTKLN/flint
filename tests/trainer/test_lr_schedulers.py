@@ -7,8 +7,8 @@ import torch
 from torch import nn
 from torch.optim.lr_scheduler import CosineAnnealingLR, ReduceLROnPlateau, StepLR
 
-from dl_roadmap.engine.trainer import TorchLRSchedule, Warmup
-from dl_roadmap.engine.trainer.lr_schedulers import as_lr_schedule
+from flint.engine.trainer import TorchLRSchedule, Warmup
+from flint.engine.trainer.lr_schedulers import as_lr_schedule
 
 pytestmark = pytest.mark.filterwarnings(
     "ignore:Detected call of `lr_scheduler.step\\(\\)` before:UserWarning"

@@ -1,0 +1,159 @@
+[project]
+name = "flint-torch"
+version = "0.1.0"
+description = "Flexible Library for Iterative Neural Training"
+authors = [{ name = "NKTKLN", email = "nktkln@nktkln.com" }]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.13"
+dependencies = [
+  "torch>=2.11.0",
+  "tqdm>=4.67.1,<5.0.0",
+  "numpy>=2.5.0",
+  "matplotlib>=3.11.0",
+  "pyyaml>=6.0.3",
+  "loguru>=0.7.3",
+  "seaborn>=0.13.2",
+  "torcheval>=0.0.7",
+  "python-dotenv>=1.2.2",
+  "requests>=2.32.5",
+  "pysocks>=1.7.1",
+  "torchmetrics>=1.9.0",
+]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.15.1",
+  "mypy>=1.19.1",
+  "pre-commit>=4.5.1",
+  "pytest>=9.0.2",
+  "pytest-cov>=7.0.0",
+  "coverage>=7.13.4",
+  "pip-audit>=2.10.0",
+  "deptry>=0.24.0",
+  "commitizen>=4.13.7",
+  "types-requests>=2.33.0.20260712",
+  "types-pyyaml>=6.0.12.20260906",
+  "types-tqdm>=4.70.0.20260906",
+  "pytest-timeout>=2.4.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flint"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/flint", "README.md", "LICENSE.md", "pyproject.toml"]
+
+[tool.hatch.build]
+exclude = [
+  "/.github",
+  "/.venv",
+  "/tmp",
+  "/dist",
+  "/build",
+  "**/__pycache__",
+  "**/*.pyc",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-include = ["*.ipynb"]
+exclude = [
+  ".claude",
+  ".codex",
+  ".git",
+  ".venv",
+  "__pycache__",
+  "build",
+  "dist",
+  "notebooks/templates",
+  "tmp",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "D", "B", "B9", "C90", "S", "UP", "SIM", "PL", "RUF", "ARG", "PTH"]
+ignore = ["E203", "D100", "B905", "RUF001", "RUF002", "RUF003"]
+fixable = ["ALL"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pylint]
+max-args = 6
+
+[tool.ruff.lint.mccabe]
+max-complexity = 11
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**.py" = ["S101", "D", "PLR2004"]   # assert, docstrings, magic values in tests
+"**/*.ipynb" = ["T201", "PLR0913", "S101"] # print, too many arguments in notebooks, assert
+
+[tool.mypy]
+mypy_path = ["src"]
+files = ["src", "tests"]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+show_error_codes = true
+pretty = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_any_unimported = true
+no_implicit_optional = true
+strict_optional = true
+disallow_untyped_calls = true
+exclude = [".git", "__pycache__", "build", "dist", ".venv", "tmp", "notebooks/templates"]
+
+[[tool.mypy.overrides]]
+module = "seaborn.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "torchvision.*"
+ignore_missing_imports = true
+follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+module = "sklearn.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 30
+
+[tool.coverage.run]
+branch = true
+source = ["src/flint/engine/trainer"]
+parallel = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 90
+
+[tool.deptry]
+known_first_party = ["flint"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "$version"
+version_scheme = "pep440"
+version_provider = "pep621"
+update_changelog_on_bump = true
+major_version_zero = true

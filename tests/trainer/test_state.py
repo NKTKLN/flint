@@ -8,15 +8,15 @@ import torch
 from helpers import make_trainer, regression_loader
 from torch import nn
 
-from dl_roadmap.engine.trainer import (
+from flint.engine.trainer import (
     EpochSchedule,
     StepContext,
     TrainerStateStore,
     TrainingHistory,
 )
-from dl_roadmap.engine.trainer.checkpointer import EveryNIntervals, NoCheckpoints
-from dl_roadmap.engine.trainer.progress import NullProgress, TqdmProgress
-from dl_roadmap.engine.trainer.schedule import StepSchedule
+from flint.engine.trainer.checkpointer import EveryNIntervals, NoCheckpoints
+from flint.engine.trainer.progress import NullProgress, TqdmProgress
+from flint.engine.trainer.schedule import StepSchedule
 
 
 def test_step_context_knows_the_training_phase() -> None:

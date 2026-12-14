@@ -1,0 +1,32 @@
+version: '3'
+
+tasks:
+  sync:
+    cmds:
+      - uv sync --locked
+  lint:
+    cmds:
+      - uv run --locked ruff format --check .
+      - uv run --locked ruff check .
+      - uv run --locked mypy
+  test:
+    cmds:
+      - uv run --locked pytest
+  test-cov:
+    cmds:
+      - uv run --locked pytest --cov=src/flint/engine/trainer --cov-report=term-missing
+  example:
+    env:
+      MPLBACKEND: Agg
+    cmds:
+      - uv run --locked python examples/regression.py
+  build:
+    cmds:
+      - uv build
+  ci-frozen:
+    cmds:
+      - task: sync
+      - task: lint
+      - task: test-cov
+      - task: example
+      - task: build

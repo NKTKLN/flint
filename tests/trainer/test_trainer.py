@@ -10,7 +10,7 @@ from torch import nn
 from torch.optim.lr_scheduler import ReduceLROnPlateau, StepLR
 from torch.utils.data import DataLoader, TensorDataset
 
-from dl_roadmap.engine.trainer import (
+from flint.engine.trainer import (
     BatchParts,
     EpochSchedule,
     IntervalReport,
@@ -24,10 +24,10 @@ from dl_roadmap.engine.trainer import (
     Trainer,
     ValLossEarlyStopping,
 )
-from dl_roadmap.engine.trainer.checkpointer import EveryNIntervals
-from dl_roadmap.engine.trainer.progress import NullProgress
-from dl_roadmap.engine.trainer.schedule import StepSchedule
-from dl_roadmap.engine.trainers import TeacherForcingTrainer
+from flint.engine.trainer.checkpointer import EveryNIntervals
+from flint.engine.trainer.progress import NullProgress
+from flint.engine.trainer.schedule import StepSchedule
+from flint.engine.trainers import TeacherForcingTrainer
 
 
 class MeanAbsError(Metric):

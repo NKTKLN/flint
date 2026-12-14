@@ -5,7 +5,7 @@ from collections.abc import Callable
 import pytest
 import torch
 
-from dl_roadmap.engine.trainer import (
+from flint.engine.trainer import (
     BatchParts,
     GeneratedRougeScore,
     MeanLossTracker,
@@ -14,7 +14,7 @@ from dl_roadmap.engine.trainer import (
     StepContext,
     TokenAccuracy,
 )
-from dl_roadmap.engine.trainer.online_metrics import _normalize, flatten_metric
+from flint.engine.trainer.online_metrics import _normalize, flatten_metric
 
 PAD = 0
 VAL = StepContext(phase="val")

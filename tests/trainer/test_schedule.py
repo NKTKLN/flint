@@ -5,8 +5,8 @@ from typing import cast
 import pytest
 import torch
 
-from dl_roadmap.engine.trainer import EpochSchedule, Optimization
-from dl_roadmap.engine.trainer.schedule import StepSchedule, TokenSchedule
+from flint.engine.trainer import EpochSchedule, Optimization
+from flint.engine.trainer.schedule import StepSchedule, TokenSchedule
 
 
 class StepCounter:
