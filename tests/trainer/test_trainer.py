@@ -334,9 +334,11 @@ class TestSchedules:
 
         torch.testing.assert_close(resumed_model.weight, straight_model.weight)
         assert resumed.state_store.history.axis == [1, 2, 3, 4]
-        assert dict(resumed.state_store.history) == pytest.approx(
-            dict(straight.state_store.history)
-        )
+        actual = resumed.state_store.history
+        expected = straight.state_store.history
+        assert actual.keys() == expected.keys()
+        for name, values in expected.items():
+            assert actual[name] == pytest.approx(values)
 
 
 class TestEvaluateAndPredict:
