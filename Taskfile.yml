@@ -80,7 +80,15 @@ tasks:
   audit:
     desc: Security audit
     cmds:
-      - uv run --locked pip-audit --local --skip-editable --progress-spinner off
+      - |
+        # Matplotlib pulls in Pillow. FLINT does not use ImageMath.
+        set -- --local --skip-editable --progress-spinner off
+        pillow=$(uv run --locked python -c 'from importlib.metadata import version; print(version("pillow"))')
+        if [ "$pillow" = "13.0.0" ] && [ "$(date -u +%Y%m%d)" -lt 20270115 ]; then
+          echo "Allowing CVE-2026-137940 for Pillow 13.0.0 until 2027-01-15 UTC" >&2
+          set -- "$@" --ignore-vuln CVE-2026-137940
+        fi
+        uv run --locked pip-audit "$@"
 
   security:
     desc: Scan Git history and audit locked runtime and development dependencies
