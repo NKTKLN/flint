@@ -31,7 +31,7 @@ IntervalCallback = Callable[[IntervalReport], None]
 class Trainer[BatchT: Batch]:
     """Train and evaluate supervised PyTorch models."""
 
-    def __init__(  # noqa: PLR0913
+    def __init__(  # noqa: PLR0913, PLR0917
         self,
         model: nn.Module,
         loss_fn: LossFn,

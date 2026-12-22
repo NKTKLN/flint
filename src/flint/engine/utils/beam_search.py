@@ -151,7 +151,7 @@ def _validate_args(
 
 
 @torch.no_grad()
-def beam_search(  # noqa: PLR0913
+def beam_search(  # noqa: PLR0913, PLR0917
     step: StepFn,
     bos_id: int,
     eos_id: int,

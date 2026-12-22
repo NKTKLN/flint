@@ -18,6 +18,7 @@ concurrency:
 
 env:
   MPLBACKEND: Agg
+  TASK_VERSION: "3.55.0"
 
 jobs:
   security:
@@ -28,8 +29,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - uses: arduino/setup-task@v3.0.0
+        with:
+          version: ${{ env.TASK_VERSION }}
       - run: uv python install
       - run: task security
 
@@ -45,18 +48,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.2.0
+        uses: astral-sh/setup-uv@v10.4.2
       - name: Set up Python
         run: |
           uv python install "$UV_PYTHON"
           uv run --locked python -c 'import os, sys; assert sys.version_info[:2] == tuple(map(int, os.environ["UV_PYTHON"].split("."))), sys.version'
       - name: Install Task
         uses: arduino/setup-task@v3.0.0
+        with:
+          version: ${{ env.TASK_VERSION }}
       - name: Run lint, typecheck, tests, coverage and build
         run: task ci-frozen
       - name: Save distributions
         if: matrix.python == '3.14'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/*
@@ -69,7 +74,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: distributions
           path: dist

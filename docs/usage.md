@@ -39,8 +39,13 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 from flint import (
-    EpochSchedule, EveryNIntervals, NullProgress, OptimizationConfig,
-    OptimizationEngine, Trainer, ValLossEarlyStopping,
+    EpochSchedule,
+    EveryNIntervals,
+    NullProgress,
+    OptimizationConfig,
+    OptimizationEngine,
+    Trainer,
+    ValLossEarlyStopping,
 )
 
 torch.manual_seed(42)
@@ -60,8 +65,10 @@ def make_trainer():
     optimizer = torch.optim.Adam(model.parameters(), lr=0.03)
     config = OptimizationConfig(amp="off", accumulation_steps=2, grad_clip_norm=1.0)
     engine = OptimizationEngine(optimizer, config=config)
-    return Trainer(model, nn.CrossEntropyLoss(), engine,
-                   device="cpu", progress=NullProgress())
+    return Trainer(
+        model, nn.CrossEntropyLoss(), engine, device="cpu", progress=NullProgress()
+    )
+
 
 trainer = make_trainer()
 ```
@@ -74,7 +81,8 @@ Each interval ends with validation when a validation loader is present. The call
 
 ```python
 trainer.fit(
-    train, val,
+    train,
+    val,
     schedule=EpochSchedule(6),
     callbacks=[lambda report: print(report.values)],
     checkpointer=EveryNIntervals("checkpoints", every=2),
@@ -106,8 +114,10 @@ labels = logits.argmax(dim=1)
 accuracy = (labels == y[256:]).float().mean().item()
 print(f"loss={loss:.4f} accuracy={accuracy:.1%}", metrics)
 plot_training_history(
-    history["train_loss"], history["val_loss"],
-    filename="classifier-loss.png", show_fig=False,
+    history["train_loss"],
+    history["val_loss"],
+    filename="classifier-loss.png",
+    show_fig=False,
 )
 ```
 
@@ -125,7 +135,8 @@ trainer.state_store.save(path, interval=history.axis[-1])
 resumed = make_trainer()
 last = resumed.state_store.load(path, map_location="cpu")
 resumed.fit(
-    train, val,
+    train,
+    val,
     start_interval=last + 1,
     schedule=EpochSchedule(10),
     early_stopping=ValLossEarlyStopping(patience=2, restore_best_weights=True),
