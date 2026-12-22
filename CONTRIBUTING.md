@@ -35,7 +35,8 @@ Run `task --list` to see all commands. On Fedora the executable may be named `go
 ## Releases
 
 CI runs on pushes and pull requests targeting main or develop and on version tags.
-The workflow also runs every Monday at 05:17 UTC. Releases require both Python jobs and the security checks to pass. Dependabot checks uv and GitHub Actions weekly.
+The workflow also runs every Monday at 05:17 UTC. Releases require both Python
+jobs and the security checks to pass.
 Update the project version and lockfile, then commit the changes. After CI passes
 on main, tag the checked commit and push that tag.
 
