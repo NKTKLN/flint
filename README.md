@@ -36,6 +36,14 @@ The [regression example](examples/regression.py) creates synthetic data locally,
 uv run --locked python examples/regression.py
 ```
 
+## Classify MNIST digits
+
+Open the [MNIST notebook](examples/mlp_mnist.ipynb) from the repository root. Run the cells to train a multilayer perceptron, plot loss curves and inspect misclassified digits. The first run downloads MNIST to `~/.cache/flint`.
+
+```sh
+uv run --locked --extra mnist --with jupyterlab --with ipykernel jupyter lab examples/mlp_mnist.ipynb
+```
+
 ## 📈 Use your own data
 
 With a model, a scalar loss function and loaders yielding input and target tensors, the same workflow looks like this.

@@ -29,6 +29,14 @@ uv sync --locked
 uv run --locked python examples/regression.py
 ```
 
+## Распознавание цифр MNIST
+
+Откройте [ноутбук с MNIST](examples/mlp_mnist.ipynb) из корня репозитория. Выполните ячейки по порядку, чтобы обучить многослойный перцептрон, построить графики потерь и разобрать ошибки модели. При первом запуске MNIST загрузится в `~/.cache/flint`.
+
+```sh
+uv run --locked --extra mnist --with jupyterlab --with ipykernel jupyter lab examples/mlp_mnist.ipynb
+```
+
 ## 📈 Работа с результатами
 
 После вызова `trainer.fit` история доступна в `trainer.state_store.history`. Для графика потерь по эпохам передайте в `flint.viz.plot_training_history` ряды `train_loss` и `val_loss`. Для второго ряда нужен загрузчик проверочных данных.
