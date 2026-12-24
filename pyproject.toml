@@ -16,9 +16,6 @@ dependencies = [
   "loguru>=0.7.3",
   "seaborn>=0.13.2",
   "torcheval>=0.0.7",
-  "python-dotenv>=1.2.2",
-  "requests>=2.33.0",
-  "pysocks>=1.7.1",
   "torchmetrics>=1.9.0",
 ]
 
@@ -38,7 +35,6 @@ dev = [
   "pip-audit>=2.10.0",
   "deptry>=0.24.0",
   "commitizen>=4.13.7",
-  "types-requests>=2.33.0.20260712",
   "types-pyyaml>=6.0.12.20260906",
   "types-tqdm>=4.70.0.20260906",
   "pytest-timeout>=2.4.0",
@@ -154,10 +150,6 @@ fail_under = 90
 
 [tool.deptry]
 known_first_party = ["flint"]
-
-# Requests loads PySocks dynamically for Telegram SOCKS proxies.
-[tool.deptry.per_rule_ignores]
-DEP002 = ["pysocks"]
 
 [tool.commitizen]
 name = "cz_conventional_commits"

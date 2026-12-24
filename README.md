@@ -75,9 +75,7 @@ python -m pip install .
 | `flint.losses` | Token loss and normalization |
 | `flint.metrics` | Binary and multiclass evaluation |
 | `flint.viz` | Loss curves, attention maps and confusion matrices |
-| `flint.utils` | Seeds, model I/O, YAML configuration, logging and optional Telegram notifications |
-
-Training needs no credentials. Only configure [Telegram variables](.env.example) if you explicitly call the notification helpers. Keep credentials out of Git.
+| `flint.utils` | Seeds, model I/O, YAML configuration and logging |
 
 ## 🧪 Development
 
