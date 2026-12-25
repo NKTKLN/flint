@@ -122,7 +122,7 @@ disallow_any_unimported = true
 no_implicit_optional = true
 strict_optional = true
 disallow_untyped_calls = true
-exclude = [".git", "__pycache__", "build", "dist", ".venv", "tmp", "notebooks/templates"]
+exclude = [".git", "__pycache__", "build", "^dist/", ".venv", "tmp", "notebooks/templates"]
 
 [[tool.mypy.overrides]]
 module = "seaborn.*"
