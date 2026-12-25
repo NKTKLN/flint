@@ -524,7 +524,8 @@ class OptimizationEngine(Optimization):
             self.scheduler.load_state_dict(scheduler_state)
 
         scaler_state = state.get("scaler")
-        if scaler_state is not None and self._scaler is not None:
+        # A disabled scaler saves {}. Keep the new scale when enabling FP16.
+        if scaler_state and self._scaler is not None:
             self._scaler.load_state_dict(scaler_state)
 
         self.steps = int(state.get("steps", 0))
