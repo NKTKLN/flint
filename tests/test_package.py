@@ -11,6 +11,7 @@ from flint.viz import plot_training_history
     [
         "flint",
         "flint.data",
+        "flint.distributed",
         "flint.metrics",
         "flint.losses",
         "flint.utils",
