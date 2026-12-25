@@ -14,6 +14,8 @@ An epoch can contain very different amounts of work across experiments. Use `Epo
 
 [Usage guide · Training, evaluation and checkpoints](docs/usage.md)
 
+[Multi-GPU training · DDP, FSDP2 and HSDP](docs/distributed.md)
+
 ## 📦 Install with uv
 
 In a project using Python 3.13 or 3.14, install the development version from GitHub.
