@@ -45,6 +45,10 @@ class LossTracker(ABC):
         """
         raise NotImplementedError
 
+    def compute_pass(self) -> float:
+        """Finalize a pass, allowing distributed trackers to merge their totals."""
+        return self.compute()
+
     def batch_weight(self, _parts: BatchParts) -> float:
         """Return one batch's contribution to `compute`'s denominator.
 

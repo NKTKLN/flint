@@ -443,7 +443,7 @@ class Trainer[BatchT: Batch]:
         if is_training:
             optimization.flush()
 
-        avg_loss = self.loss_tracker.compute()
+        avg_loss = self.loss_tracker.compute_pass()
         values: dict[str, float] = {}
 
         for name, metric in self.metrics.items():

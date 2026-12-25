@@ -434,6 +434,10 @@ class OptimizationEngine(Optimization):
         self._step()
         return True
 
+    def _normalizer(self) -> float:
+        """Return the divisor for the completed accumulation window."""
+        return self._window_weight
+
     def _step(self) -> None:
         """Close the window: normalize, clip and step, then advance the schedule.
 
@@ -441,7 +445,7 @@ class OptimizationEngine(Optimization):
         scaler skips it on inf or NaN gradients; either way neither `steps`
         nor the learning-rate schedule advances.
         """
-        window_weight = self._window_weight
+        window_weight = self._normalizer()
         self._pending_micro_batches = 0
         self._window_weight = 0.0
 
@@ -524,7 +528,8 @@ class OptimizationEngine(Optimization):
             self.scheduler.load_state_dict(scheduler_state)
 
         scaler_state = state.get("scaler")
-        if scaler_state is not None and self._scaler is not None:
+        # A disabled scaler saves {}. Keep the new scale when enabling FP16.
+        if scaler_state and self._scaler is not None:
             self._scaler.load_state_dict(scaler_state)
 
         self.steps = int(state.get("steps", 0))

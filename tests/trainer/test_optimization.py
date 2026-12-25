@@ -241,6 +241,15 @@ class TestResume:
         assert scheduled.scheduler is not None
         assert scheduled.scheduler.state_dict()["warmup"]["last_epoch"] == 0
 
+    def test_enabling_fp16_after_saving_without_amp(self) -> None:
+        state = engine(linear(), amp="off").state_dict()
+        resumed = engine(linear(), amp="fp16")
+        initial = resumed.scaler.state_dict()
+
+        resumed.load_state_dict(state)
+
+        assert initial and resumed.scaler.state_dict() == initial
+
     def test_steps_default_to_zero(self) -> None:
         model, eng = self.build()
         self.train(model, eng, 2)

@@ -14,6 +14,8 @@ An epoch can contain very different amounts of work across experiments. Use `Epo
 
 [Usage guide · Training, evaluation and checkpoints](docs/usage.md)
 
+[Multi-GPU training · DDP, FSDP2 and HSDP](docs/distributed.md)
+
 ## 📦 Install with uv
 
 In a project using Python 3.13 or 3.14, install the development version from GitHub.
@@ -34,6 +36,14 @@ The [regression example](examples/regression.py) creates synthetic data locally,
 
 ```sh
 uv run --locked python examples/regression.py
+```
+
+## Classify MNIST digits
+
+Open the [MNIST notebook](examples/mlp_mnist.ipynb) from the repository root. Run the cells to train a multilayer perceptron, plot loss curves and inspect misclassified digits. The first run downloads MNIST to `~/.cache/flint`.
+
+```sh
+uv run --locked --extra mnist --with jupyterlab --with ipykernel jupyter lab examples/mlp_mnist.ipynb
 ```
 
 ## 📈 Use your own data
@@ -67,9 +77,7 @@ python -m pip install .
 | `flint.losses` | Token loss and normalization |
 | `flint.metrics` | Binary and multiclass evaluation |
 | `flint.viz` | Loss curves, attention maps and confusion matrices |
-| `flint.utils` | Seeds, model I/O, YAML configuration, logging and optional Telegram notifications |
-
-Training needs no credentials. Only configure [Telegram variables](.env.example) if you explicitly call the notification helpers. Keep credentials out of Git.
+| `flint.utils` | Seeds, model I/O, YAML configuration and logging |
 
 ## 🧪 Development
 

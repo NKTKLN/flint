@@ -7,6 +7,8 @@
 
 [Руководство по обучению, оценке и контрольным точкам](docs/usage.ru.md)
 
+[Обучение на нескольких GPU · DDP, FSDP2 и HSDP (англ.)](docs/distributed.md)
+
 ## 📦 Установка через uv
 
 В проекте с Python 3.13 или 3.14 установите текущую версию из ветки main.
@@ -27,6 +29,14 @@ uv sync --locked
 
 ```sh
 uv run --locked python examples/regression.py
+```
+
+## Распознавание цифр MNIST
+
+Откройте [ноутбук с MNIST](examples/mlp_mnist.ipynb) из корня репозитория. Выполните ячейки по порядку, чтобы обучить многослойный перцептрон, построить графики потерь и разобрать ошибки модели. При первом запуске MNIST загрузится в `~/.cache/flint`.
+
+```sh
+uv run --locked --extra mnist --with jupyterlab --with ipykernel jupyter lab examples/mlp_mnist.ipynb
 ```
 
 ## 📈 Работа с результатами
